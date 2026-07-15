@@ -1246,7 +1246,6 @@ function confirmCompleteCourse() {
 
 
 async function showCompleteForGroupsModal() {
-  // Проверяем, не завершен ли курс глобально
   const courseDoc = await db.collection("courses").doc(courseId).get();
   if (courseDoc.exists && courseDoc.data().completed === true) {
     alert('Курс уже  завершен. Нельзя завершить его для групп.');

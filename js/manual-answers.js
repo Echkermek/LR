@@ -128,7 +128,6 @@ function executeQuery(query) {
 }
 async function enrichAttemptData(attempt) {
   try {
-    // Если передан объект с id, используем его
     const userId = attempt.userId;
     const attemptId = attempt.id;
     
@@ -279,7 +278,7 @@ async function rateAnswer(attemptId) {
 
     currentAttemptId = attemptId;
     const attempt = attemptDoc.data();
-    attempt.id = attemptId;  // Добавляем id
+    attempt.id = attemptId;  
 
     
     await enrichAttemptData(attempt);

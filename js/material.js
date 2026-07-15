@@ -17,7 +17,6 @@ try {
 
 const db = firebase.firestore();
 
-// Проверка авторизации
 if (!localStorage.getItem('teacherId')) {
   window.location.href = 'login.html';
 }

@@ -10,10 +10,9 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 
-// Проверка прав администратора
 async function checkAdminAccess() {
   const teacherId = localStorage.getItem('teacherId');
-  console.log('teacherId:', teacherId); // Отладка
+  console.log('teacherId:', teacherId); 
   
   if (!teacherId) {
     console.log('Нет teacherId, перенаправление на login');
@@ -25,7 +24,7 @@ async function checkAdminAccess() {
     const docRef = db.collection("teacher").doc(teacherId);
     const doc = await docRef.get();
     
-    console.log('Документ существует?', doc.exists); // Отладка
+    console.log('Документ существует?', doc.exists); 
     
     if (!doc.exists) {
       console.log('Документ не найден, перенаправление на login');
@@ -34,12 +33,11 @@ async function checkAdminAccess() {
     }
 
     const teacherData = doc.data();
-    console.log('Данные преподавателя:', teacherData); // Отладка
+    console.log('Данные преподавателя:', teacherData);
     
-    // Проверяем наличие поля admin
     const isAdmin = teacherData.admin === true;
-    console.log('isAdmin:', isAdmin); // Отладка
-    console.log('Тип admin:', typeof teacherData.admin); // Отладка
+    console.log('isAdmin:', isAdmin); 
+    console.log('Тип admin:', typeof teacherData.admin);
     
     if (!isAdmin) {
       console.log('Не админ, перенаправление на courses');
@@ -47,7 +45,6 @@ async function checkAdminAccess() {
       return false;
     }
 
-    // Сохраняем данные преподавателя
     localStorage.setItem('teacherName', teacherData.name || '');
     localStorage.setItem('teacherSurname', teacherData.surname || '');
     localStorage.setItem('teacherEmail', teacherData.login || '');
@@ -70,7 +67,6 @@ function logout() {
   window.location.href = './login.html';
 }
 
-// Отображение имени преподавателя
 function displayTeacherName() {
   const nameElement = document.getElementById('teacherName');
   if (nameElement) {
@@ -98,7 +94,6 @@ function loadTeachers() {
         new Date(teacher.last_login_time.toDate()).toLocaleString('ru-RU') : 
         'Никогда';
         
-      // Добавляем индикатор администратора
       const adminBadge = teacher.admin === true ? 
         '<span class="badge badge-success">Админ</span>' : 
         '<span class="badge badge-secondary">Преподаватель</span>';
@@ -148,21 +143,17 @@ async function init() {
   
   if (!hasAccess) {
     console.log('Нет доступа, показываем сообщение об ошибке');
-    // Показываем сообщение о запрете доступа
     document.getElementById('accessDenied').style.display = 'block';
     document.getElementById('adminContent').style.display = 'none';
     return;
   }
   
-  // Если есть доступ, показываем контент
   console.log('Доступ есть, показываем админ-панель');
   document.getElementById('adminContent').style.display = 'block';
   document.getElementById('accessDenied').style.display = 'none';
   
-  // Отображаем имя
   displayTeacherName();
   
-  // Загружаем список преподавателей
   loadTeachers();
 }
 

@@ -92,7 +92,6 @@
   <div class="container material-container">
     <h2 class="mb-4">Редактор тестов и лекций</h2>
 
-    <!-- Вкладки -->
     <ul class="nav nav-tabs" id="materialTabs" role="tablist">
       <li class="nav-item">
         <a class="nav-link active" id="tests-tab" data-toggle="tab" href="#tests" role="tab" aria-controls="tests" aria-selected="true">
@@ -106,11 +105,9 @@
       </li>
     </ul>
 
-    <!-- Содержимое вкладок -->
     <div class="tab-content" id="materialTabsContent">
-      <!-- Вкладка Тесты -->
       <div class="tab-pane fade show active" id="tests" role="tabpanel" aria-labelledby="tests-tab">
-        <!-- Блок создания теста -->
+        
         <div class="create-card">
           <h4>Создать новый тест</h4>
           <div class="form-row">
@@ -131,7 +128,6 @@
           <div id="addTestMessage" class="mt-2"></div>
         </div>
 
-        <!-- Список тестов -->
         <div class="list-section">
           <h4 class="section-title">Список всех тестов</h4>
           <div id="testsList" class="test-list">
@@ -145,9 +141,8 @@
         </div>
       </div>
 
-      <!-- Вкладка Лекции -->
       <div class="tab-pane fade" id="lectures" role="tabpanel" aria-labelledby="lectures-tab">
-        <!-- Блок создания лекции -->
+    
         <div class="create-card">
           <h4>Добавить новую лекцию</h4>
           <div class="form-row">
@@ -172,7 +167,7 @@
           <div id="addLectureMessage" class="mt-2"></div>
         </div>
 
-        <!-- Список лекций -->
+       
         <div class="list-section">
           <h4 class="section-title">Список всех лекций</h4>
           <div id="lecturesList" class="lecture-list">
@@ -188,8 +183,7 @@
     </div>
   </div>
 
-  <!-- Модальные окна (оставляем как в оригинале) -->
-  <!-- Модальное окно для редактирования теста -->
+  
   <div class="modal fade" id="editTestModal" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
@@ -220,7 +214,7 @@
     </div>
   </div>
 
-  <!-- Модальное окно для редактирования части теста -->
+
   <div class="modal fade" id="editPartModal" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
@@ -258,7 +252,7 @@
     </div>
   </div>
 
-  <!-- Модальное окно для редактирования вопроса -->
+
   <div class="modal fade" id="editQuestionModal" tabindex="-1" role="dialog">
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">

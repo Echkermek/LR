@@ -59,22 +59,18 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="./js/scripts.js"></script>
   <script>
-    // Функция для возврата к списку групп
     function goBack() {
       window.location.href = './groups.html';
     }
 
-    // Инициализация страницы
     document.addEventListener('DOMContentLoaded', function() {
       console.log('Страница group-courses.html загружена');
       
-      // Проверяем авторизацию
       if (!localStorage.getItem('teacherId')) {
         window.location.href = './login.html';
         return;
       }
 
-      // Функция initGroupCoursesPage уже определена в scripts.js
       if (typeof initGroupCoursesPage === 'function') {
         initGroupCoursesPage();
       } else {
